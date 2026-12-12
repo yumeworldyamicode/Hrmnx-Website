@@ -228,6 +228,45 @@ Copyright © 2026 Hrmnx Entertainment
 <script src="js/scroll.js"></script>
 <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
 <script src="js/smooth-scroll.js"></script>
+<script>
+(() => {
+  function startServicesMarquee() {
+    const viewport = document.querySelector(".services-marquee");
+    const track = viewport && viewport.querySelector(".services-track");
+    const firstGroup = track && track.querySelector(".services-group");
+    if (!viewport || !track || !firstGroup || typeof track.animate !== "function") return;
+
+    if (track._servicesMotion) track._servicesMotion.cancel();
+
+    const distance = firstGroup.getBoundingClientRect().width;
+    if (!distance) return;
+
+    track.style.animation = "none";
+    track.style.transform = "translate3d(0,0,0)";
+    const motion = track.animate(
+      [
+        { transform: "translate3d(0,0,0)" },
+        { transform: "translate3d(-" + distance + "px,0,0)" }
+      ],
+      { duration: 32000, iterations: Infinity, easing: "linear" }
+    );
+    track._servicesMotion = motion;
+
+    viewport.addEventListener("mouseenter", () => motion.pause());
+    viewport.addEventListener("mouseleave", () => motion.play());
+    window.addEventListener("resize", () => {
+      if (track._servicesResizeFrame) cancelAnimationFrame(track._servicesResizeFrame);
+      track._servicesResizeFrame = requestAnimationFrame(startServicesMarquee);
+    }, { once: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startServicesMarquee, { once: true });
+  } else {
+    startServicesMarquee();
+  }
+})();
+</script>
 
 </body>
 </html>
