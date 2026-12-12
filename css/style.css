@@ -360,7 +360,7 @@ padding:6px;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
 }
-.services-track{display:flex;width:max-content;will-change:transform;animation:servicesMarquee 32s linear infinite !important;animation-play-state:running;}
+.services-track{display:flex;width:max-content;will-change:transform;animation:none !important;transform:translate3d(0,0,0);}
 .services-group{display:flex;flex:0 0 auto;align-items:center;gap:12px;padding:0 6px;}
 .service-item{
   width:154px;min-height:112px;flex:0 0 154px;
@@ -373,19 +373,19 @@ padding:6px;
 .service-icon{display:block;width:46px;height:46px;flex:0 0 46px;object-fit:contain;overflow:visible;}
 .ico-icon{image-rendering:auto;border-radius:7px;}
 .service-item span{font-size:19px;line-height:1.15;white-space:nowrap;letter-spacing:.015em;}
-.services-marquee:hover .services-track{animation-play-state:paused;}
-@keyframes servicesMarquee{from{transform:translate3d(0,0,0);}to{transform:translate3d(-50%,0,0);}}
+
+
 .services-footnote{text-align:center;margin:26px auto 0;font-size:14px;letter-spacing:.12em;text-transform:uppercase;opacity:.35;}
 @media(max-width:768px){
  #services.services-section{padding:82px 0 76px;}
  .services-heading{padding:0 7%;}
  .services-intro{font-size:16px;margin-bottom:30px;}
  .services-marquee{padding:16px 0;}
- .services-track{animation-duration:32s !important;}
+ .services-track{animation:none !important;}
  .services-group{gap:9px;padding:0 4px;}
  .service-item{width:128px;min-height:100px;flex-basis:128px;padding:13px 8px;gap:10px;border-radius:14px;}
  .service-icon{width:40px;height:40px;flex-basis:40px;}
  .service-item span{font-size:16px;}
  .services-footnote{font-size:11px;}
 }
-@media(prefers-reduced-motion:reduce){.services-track{animation:servicesMarquee 32s linear infinite !important;}.services-group[aria-hidden="true"]{display:flex;}}
+@media(prefers-reduced-motion:reduce){.services-group[aria-hidden="true"]{display:flex;}}
