@@ -6,7 +6,9 @@ about:"会社概要",
 subs:"グループ",
 artists:"アーティスト",
 contact:"お問い合わせ",
-partner:"パートナー"
+partner:"パートナー",
+servicesTitle:"サービス",
+servicesIntro:"Hrmnx Entertainmentのサービス"
 },
 
 en:{
@@ -15,7 +17,9 @@ about:"About",
 subs:"Subsidiaries",
 artists:"Artists",
 contact:"Contact",
-partner:"Partners"
+partner:"Partners",
+servicesTitle:"Our Services",
+servicesIntro:"Explore the services of Hrmnx Entertainment"
 },
 
 ko:{
@@ -24,7 +28,9 @@ about:"회사소개",
 subs:"계열사",
 artists:"아티스트",
 contact:"문의",
-partner:"파트너"
+partner:"파트너",
+servicesTitle:"서비스",
+servicesIntro:"Hrmnx Entertainment 서비스"
 },
 
 zh:{
@@ -33,7 +39,9 @@ about:"公司简介",
 subs:"子公司",
 artists:"艺人",
 contact:"联系我们",
-partner:"合作伙伴"
+partner:"合作伙伴",
+servicesTitle:"服务",
+servicesIntro:"探索 Hrmnx Entertainment 的服务"
 }
 
 };
@@ -44,7 +52,7 @@ let lang=this.value;
 
 document.querySelectorAll("[data-lang]").forEach(item=>{
 
-item.innerHTML=text[lang][item.dataset.lang];
+if(text[lang][item.dataset.lang]) item.innerHTML=text[lang][item.dataset.lang];
 
 });
 
