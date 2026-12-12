@@ -335,3 +335,19 @@ border:1px solid #444;
 padding:6px;
 
 }
+
+/* Hrmnx services marquee */
+#services{overflow:hidden;padding-left:0;padding-right:0;}
+#services h2,#services hr,.services-intro{margin-left:auto;margin-right:auto;}
+.services-intro{text-align:center;margin-top:18px;margin-bottom:34px;opacity:.7;font-size:18px;}
+.services-marquee{width:100%;overflow:hidden;position:relative;padding:12px 0;}
+.services-track{display:flex;width:max-content;animation:servicesMarquee 42s linear infinite;}
+.services-group{display:flex;align-items:center;gap:22px;padding-right:22px;}
+.service-item{width:170px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 14px;color:#fff;text-decoration:none;text-align:center;background:#121212;border:1px solid #222;transition:transform .3s ease,border-color .3s ease,background .3s ease;}
+.service-item:hover{transform:translateY(-6px);border-color:#777;background:#181818;}
+.service-item img{width:38px;height:38px;object-fit:contain;border-radius:8px;}
+.service-item span{font-size:20px;white-space:nowrap;}
+.services-marquee:hover .services-track{animation-play-state:paused;}
+@keyframes servicesMarquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media(max-width:768px){.services-group{gap:14px;padding-right:14px;}.service-item{width:138px;min-height:100px;padding:16px 10px;}.service-item img{width:32px;height:32px;}.service-item span{font-size:17px;}}
+@media(prefers-reduced-motion:reduce){.services-track{animation:none;}.services-group[aria-hidden="true"]{display:none;}}
