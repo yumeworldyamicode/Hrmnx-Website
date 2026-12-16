@@ -57,13 +57,15 @@ content="Hrmnx Entertainment,Harmonia Chiyo Tanaka,HOSHIZORA CO,ShiKei SU,Harmon
 
 <body>
 
-<header>
+<header class="site-header">
 
 <div class="logo">
 <img src="images/logo.png" style="width: 30px;">
 </div>
 
-<nav>
+<button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+
+<nav id="site-navigation">
 
 <a href="about.html" data-lang="about">会社概要</a>
 
@@ -173,6 +175,28 @@ Copyright © 2026 Hrmnx Entertainment
 
 </footer>
 
+<script>
+(() => {
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#site-navigation");
+  if (!header || !toggle || !nav) return;
+  const closeMenu = () => {
+    header.classList.remove("menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  };
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    header.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 768) closeMenu(); });
+})();
+</script>
 <script src="js/scroll.js"></script>
 <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
 <script src="js/smooth-scroll.js"></script>
